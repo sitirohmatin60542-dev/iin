@@ -23,15 +23,11 @@
             font-family: Arial, sans-serif;
         }
 
-        /* Container */
-
         .container {
             position: relative;
             width: 100%;
             text-align: center;
         }
-
-        /* Semua Tulisan */
 
         .text {
             position: absolute;
@@ -39,82 +35,73 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            font-size: 65px;
+            font-size: 55px;
             font-weight: bold;
             opacity: 0;
-
             animation: ganti 20s infinite;
-
-            background: linear-gradient(45deg,
-                    #00d9ff,
-                    #ff66ff,
-                    #ffffff,
-                    #ff99dd);
-
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-
-            text-shadow:
-                0 0 15px #00b7ff,
-                0 0 30px #ff66ff;
+            line-height: 1.3;
         }
 
-        /* Text 1 */
+        /* Bagian teks pakai gradient */
+        .text .kata {
+            background: linear-gradient(45deg,
+                    #00c8ff,
+                    #66f5ff,
+                    #ffffff,
+                    #99e4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 12px #0099ff);
+        }
+
+        /* Emoji dibiarkan normal, tidak kena gradient */
+        .text .emo {
+            -webkit-text-fill-color: initial;
+            background: none;
+            filter: drop-shadow(0 0 6px rgba(255, 0, 204, 0.5));
+            font-size: 1em;
+        }
 
         .text1 {
             animation-delay: 0s;
         }
 
-        /* Text 2 */
-
         .text2 {
             animation-delay: 4s;
         }
-
-        /* Text 3 */
 
         .text3 {
             animation-delay: 8s;
         }
 
-        /* Text 4 */
-
         .text4 {
             animation-delay: 12s;
         }
-
-        /* Text 5 */
 
         .text5 {
             animation-delay: 16s;
         }
 
-        /* Animasi */
-
         @keyframes ganti {
-
             0% {
                 opacity: 0;
-                transform:
-                    translate(-50%, -50%) scale(0.7);
+                transform: translate(-50%, -50%) scale(0.7);
             }
 
             10% {
                 opacity: 1;
-                transform:
-                    translate(-50%, -50%) scale(1);
+                transform: translate(-50%, -50%) scale(1);
             }
 
             20% {
                 opacity: 1;
-                transform:
-                    translate(-50%, -50%) scale(1.1);
+                transform: translate(-50%, -50%) scale(1.1);
             }
 
             25% {
                 opacity: 0;
-                transform:
-                    translate(-50%, -50%) scale(0.7);
+                transform: translate(-50%, -50%) scale(0.7);
             }
 
             100% {
@@ -122,24 +109,21 @@
             }
         }
 
-        /* Footer */
-
         .footer {
             position: absolute;
             bottom: 30px;
-            color: #99d1ff;
-            font-size: 18px;
+            width: 100%;
+            text-align: center;
+            color: #99e0ff;
+            font-size: 22px;
             letter-spacing: 5px;
-
             text-shadow:
-                0 0 10px #009dff,
-                0 0 20px #66abff;
-
+                0 0 10px #00c8ff,
+                0 0 20px #66f5ff;
             animation: blink 2s infinite;
         }
 
         @keyframes blink {
-
             0% {
                 opacity: 1;
             }
@@ -152,38 +136,60 @@
                 opacity: 1;
             }
         }
+
+        button.play-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #66dbff;
+            color: rgb(255, 255, 255);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 10px #66f7ff;
+        }
     </style>
 </head>
 
 <body>
+    <audio id="musik" autoplay loop>
+        <source src="laguku.mp3" type="audio/mpeg">
+    </audio>
+
+    <button class="play-btn" onclick="document.getElementById('musik').play()">
+        🎵 Play Music
+    </button>
 
     <div class="container">
 
         <div class="text text1">
-            Hai mom, hai dad!
+            <span class="kata">Hai mom, Hai dad</span><span class="emo">❤️</span>
         </div>
 
         <div class="text text2">
-            Apa Kabar?
+            <span class="kata">Apa kabar?</span><span class="emo"></span>
         </div>
 
         <div class="text text3">
-            Semoga hari kalian secerah hari ini
+            <span class="kata">Terima kasih sudah berjuang sejauh ini</span>
+            <span class="emo"> 😘</span>
         </div>
 
         <div class="text text4">
-            Terima kasih sudah berjuang sejauh ini💕
-
+            <span class="kata">Terima kasih sudah menjadi rumah ternyaman dan tempat terbaik untuk pulang.</span><span
+                class="emo">💕</span>
         </div>
 
         <div class="text text5">
-            Love Youu more💕
+            <span class="kata">I love you more</span>
         </div>
 
     </div>
 
     <div class="footer">
-        anakcantikmu👑
+        bidadari kecilmu🤍
     </div>
 
 </body>
